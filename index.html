@@ -1,0 +1,4101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#090909">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="Occultum">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black-translucent">
+
+<title>OCCULTUM — The Black Archive</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Source+Serif+4:wght@400;500;600&display=swap');
+
+:root{
+
+  --bg:#090909;
+  --panel:#101010;
+  --gold:#c8a86b;
+  --light:#e6d2a5;
+  --muted:#8c877e;
+  --white:#e7e2d9;
+  --line:#c8a86b24;
+  --red:#b45d59;
+  --green:#8eb69b;
+
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+
+  margin:0;
+
+  min-height:100vh;
+
+  background:
+    radial-gradient(
+      ellipse at 50% -10%,
+      #251d12,
+      transparent 45%
+    ),
+    var(--bg);
+
+  color:var(--white);
+
+  font-family:
+    "Source Serif 4",Georgia,serif;
+
+  padding-bottom:
+    calc(100px + env(safe-area-inset-bottom));
+
+}
+
+body:before{
+
+  content:"";
+
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  z-index:50;
+
+  opacity:.035;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      #fff 4px
+    );
+
+}
+
+button,input,textarea,select{
+  font:inherit;
+}
+
+button{
+
+  cursor:pointer;
+
+  color:var(--light);
+
+  background:#16130f;
+
+  border:1px solid var(--line);
+
+  border-radius:6px;
+
+  padding:13px 16px;
+
+  font:11px "IBM Plex Mono",monospace;
+
+  letter-spacing:1px;
+
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+button:hover{
+  border-color:#c8a86b80;
+}
+
+a{
+  color:var(--gold);
+}
+
+[hidden]{
+  display:none!important;
+}
+
+.mono{
+
+  font-family:
+    "IBM Plex Mono",monospace;
+
+}
+
+.gold{
+  color:var(--gold);
+}
+
+.muted{
+  color:var(--muted);
+}
+
+header{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  padding:
+    calc(18px + env(safe-area-inset-top))
+    22px 18px;
+
+  border-bottom:1px solid var(--line);
+
+}
+
+.brand{
+
+  font-family:Cinzel,Georgia,serif;
+
+  font-size:17px;
+
+  letter-spacing:4px;
+
+  color:var(--light);
+
+}
+
+.online{
+
+  color:var(--muted);
+
+  font:9px "IBM Plex Mono",monospace;
+
+  letter-spacing:1px;
+
+}
+
+.online:before{
+
+  content:"";
+
+  display:inline-block;
+
+  width:6px;
+  height:6px;
+
+  border-radius:50%;
+
+  margin-right:6px;
+
+  background:#8eb69b;
+
+  box-shadow:0 0 8px #8eb69b88;
+
+}
+
+main{
+
+  width:min(100%,1150px);
+
+  margin:auto;
+
+  padding:0 20px;
+
+}
+
+.hero{
+
+  text-align:center;
+
+  position:relative;
+
+  padding:35px 0 25px;
+
+}
+
+#seal{
+
+  width:180px;
+  height:180px;
+
+  display:block;
+
+  margin:0 auto 12px;
+
+}
+
+.hero h1{
+
+  font-family:Cinzel,Georgia,serif;
+
+  color:var(--light);
+
+  font-size:clamp(33px,8vw,65px);
+
+  letter-spacing:.15em;
+
+  font-weight:500;
+
+  margin:0;
+
+}
+
+.subtitle{
+
+  margin:10px 0;
+
+  font:10px "IBM Plex Mono",monospace;
+
+  letter-spacing:5px;
+
+  color:var(--gold);
+
+}
+
+.motto{
+
+  font-size:15px;
+
+  color:#908675;
+
+  font-style:italic;
+
+  margin-top:23px;
+
+}
+
+.ornament{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:15px;
+
+  margin:26px auto;
+
+  color:var(--gold);
+
+  max-width:400px;
+
+}
+
+.ornament:before,
+.ornament:after{
+
+  content:"";
+
+  flex:1;
+
+  height:1px;
+
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #c8a86b66,
+    transparent
+  );
+
+}
+
+.stats{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  border:1px solid var(--line);
+
+  border-radius:8px;
+
+  background:#100f0d;
+
+  margin-bottom:25px;
+
+}
+
+.stat{
+
+  padding:19px 5px;
+
+  text-align:center;
+
+}
+
+.stat+.stat{
+
+  border-left:1px solid var(--line);
+
+}
+
+.stat strong{
+
+  display:block;
+
+  font:25px Cinzel,Georgia,serif;
+
+  color:var(--light);
+
+}
+
+.stat span{
+
+  font:9px "IBM Plex Mono",monospace;
+
+  letter-spacing:1.2px;
+
+  color:var(--muted);
+
+}
+
+.searchRow{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin:20px 0;
+
+}
+
+input,textarea,select{
+
+  width:100%;
+
+  min-width:0;
+
+  padding:15px;
+
+  border:1px solid var(--line);
+
+  background:#11100e;
+
+  color:var(--white);
+
+  border-radius:7px;
+
+  outline:none;
+
+  font-size:16px;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+  border-color:#c8a86b88;
+
+}
+
+#search{
+
+  font:14px "IBM Plex Mono",monospace;
+
+  padding:17px;
+
+}
+
+.random{
+
+  white-space:nowrap;
+
+  font-size:19px;
+
+  padding:13px 17px;
+
+}
+
+.sectionTitle{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin:30px 0 16px;
+
+  gap:10px;
+
+}
+
+.sectionTitle h2{
+
+  margin:0;
+
+  color:var(--light);
+
+  font:19px Cinzel,Georgia,serif;
+
+  letter-spacing:2px;
+
+  font-weight:500;
+
+}
+
+.sectionTitle span{
+
+  font:10px "IBM Plex Mono",monospace;
+
+  color:var(--muted);
+
+}
+
+.categories{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:11px;
+
+}
+
+.category{
+
+  position:relative;
+
+  min-height:132px;
+
+  text-align:left;
+
+  overflow:hidden;
+
+  border-radius:7px;
+
+  border:1px solid var(--line);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #35281755,
+      transparent 70%
+    ),
+    #10100f;
+
+  padding:16px;
+
+}
+
+.category.active{
+
+  border-color:#c8a86b99;
+
+  background:#211b12;
+
+}
+
+.category .symbol{
+
+  color:var(--gold);
+
+  font-size:33px;
+
+  display:block;
+
+  margin-bottom:14px;
+
+}
+
+.category strong{
+
+  display:block;
+
+  color:var(--light);
+
+  font:14px Cinzel,Georgia,serif;
+
+  letter-spacing:.5px;
+
+}
+
+.category small{
+
+  font:9px "IBM Plex Mono",monospace;
+
+  display:block;
+
+  color:var(--muted);
+
+  margin-top:6px;
+
+}
+
+.category .number{
+
+  position:absolute;
+
+  top:13px;
+
+  right:14px;
+
+  font:10px "IBM Plex Mono",monospace;
+
+  color:#766044;
+
+}
+
+.filters{
+
+  display:flex;
+
+  gap:8px;
+
+  overflow:auto;
+
+  padding:3px 0 12px;
+
+  scrollbar-width:none;
+
+}
+
+.filters button{
+
+  flex-shrink:0;
+
+  white-space:nowrap;
+
+  font-size:10px;
+
+  padding:10px 13px;
+
+}
+
+.filters button.active{
+
+  color:#17120b;
+
+  background:var(--gold);
+
+}
+
+.files{
+
+  display:grid;
+
+  grid-template-columns:repeat(2,1fr);
+
+  gap:12px;
+
+}
+
+.file{
+
+  position:relative;
+
+  text-align:left;
+
+  padding:20px;
+
+  overflow:hidden;
+
+  border:1px solid var(--line);
+
+  border-radius:8px;
+
+  background:
+    linear-gradient(
+      130deg,
+      #151310,
+      #0f0f0f
+    );
+
+  cursor:pointer;
+
+  transition:
+    transform .25s,
+    border-color .25s;
+
+}
+
+.file:hover{
+
+  transform:translateY(-3px);
+
+  border-color:#c8a86b70;
+
+}
+
+.fileTop{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:12px;
+
+}
+
+.fileID{
+
+  font:10px "IBM Plex Mono",monospace;
+
+  color:var(--gold);
+
+  letter-spacing:1px;
+
+}
+
+.badge{
+
+  font:9px "IBM Plex Mono",monospace;
+
+  letter-spacing:.5px;
+
+  border:1px solid currentColor;
+
+  padding:5px 7px;
+
+  border-radius:3px;
+
+  white-space:nowrap;
+
+}
+
+.Documented{
+  color:#8eb69b;
+}
+
+.Disputed{
+  color:#d9bd74;
+}
+
+.Unverified{
+  color:#ce875c;
+}
+
+.Interpretation{
+  color:#b09cce;
+}
+
+.Debunked{
+  color:#d17a70;
+}
+
+.file h3{
+
+  color:var(--white);
+
+  font:19px Cinzel,Georgia,serif;
+
+  line-height:1.4;
+
+  margin:19px 0 10px;
+
+  font-weight:500;
+
+}
+
+.file p{
+
+  color:#aaa399;
+
+  font-size:15px;
+
+  line-height:1.65;
+
+  margin:0;
+
+}
+
+.fileBottom{
+
+  margin-top:18px;
+
+  padding-top:12px;
+
+  border-top:1px solid var(--line);
+
+  color:var(--muted);
+
+  font:10px "IBM Plex Mono",monospace;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+}
+
+.arrow{
+
+  font-size:18px;
+
+  color:var(--gold);
+
+}
+
+nav{
+
+  position:fixed;
+
+  bottom:0;
+
+  left:0;
+
+  right:0;
+
+  z-index:30;
+
+  display:flex;
+
+  justify-content:center;
+
+  border-top:1px solid var(--line);
+
+  background:#0c0c0cf5;
+
+  backdrop-filter:blur(20px);
+
+  -webkit-backdrop-filter:blur(20px);
+
+  padding-bottom:env(safe-area-inset-bottom);
+
+}
+
+nav button{
+
+  flex:1;
+
+  max-width:150px;
+
+  padding:13px 2px;
+
+  border:0;
+
+  background:transparent;
+
+  color:#817b72;
+
+  font-size:9px;
+
+  letter-spacing:.4px;
+
+}
+
+nav button.active{
+
+  color:var(--gold);
+
+}
+
+nav i{
+
+  display:block;
+
+  font-size:22px;
+
+  margin-bottom:5px;
+
+  font-style:normal;
+
+}
+
+.pageHeading{
+
+  font:28px Cinzel,Georgia,serif;
+
+  color:var(--light);
+
+  letter-spacing:2px;
+
+  margin-top:35px;
+
+}
+
+.description{
+
+  color:#a69c8c;
+
+  font-size:16px;
+
+  line-height:1.8;
+
+}
+
+.empty{
+
+  padding:40px 10px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+}
+
+/* DOSSIER */
+
+#reader{
+
+  position:fixed;
+
+  inset:0;
+
+  background:#090909;
+
+  z-index:100;
+
+  overflow-y:auto;
+
+  overscroll-behavior:contain;
+
+}
+
+.readerBar{
+
+  position:sticky;
+
+  top:0;
+
+  z-index:5;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  border-bottom:1px solid var(--line);
+
+  background:#090909f7;
+
+  padding:
+    calc(12px + env(safe-area-inset-top))
+    15px 12px;
+
+}
+
+.readerBody{
+
+  max-width:790px;
+
+  margin:auto;
+
+  padding:28px 22px 90px;
+
+}
+
+.readerBody h1{
+
+  color:var(--light);
+
+  font:clamp(27px,5vw,43px)
+    Cinzel,Georgia,serif;
+
+  line-height:1.35;
+
+  font-weight:500;
+
+  margin:20px 0;
+
+}
+
+.readerBody h2{
+
+  font:18px Cinzel,Georgia,serif;
+
+  color:var(--gold);
+
+  margin:35px 0 15px;
+
+  letter-spacing:1px;
+
+}
+
+.readerBody p{
+
+  font-size:18px;
+
+  line-height:1.9;
+
+  color:#c3bbae;
+
+}
+
+.metadata{
+
+  padding:18px;
+
+  margin:20px 0;
+
+  background:#13110e;
+
+  border:1px solid var(--line);
+
+  border-left:2px solid var(--gold);
+
+  color:#bca685;
+
+  font:11px "IBM Plex Mono",monospace;
+
+  line-height:2.2;
+
+}
+
+.evidenceBox{
+
+  border:1px solid #bd94553d;
+
+  background:#1c160e;
+
+  padding:5px 18px;
+
+  border-radius:7px;
+
+}
+
+.evidenceBox p{
+
+  font-size:16px;
+
+  color:#ccbc9e;
+
+}
+
+.related{
+
+  display:grid;
+
+  gap:9px;
+
+}
+
+.related button{
+
+  display:block;
+
+  text-align:left;
+
+  line-height:1.6;
+
+}
+
+.sourceLink{
+
+  display:block;
+
+  padding:15px 0;
+
+  font:13px "IBM Plex Mono",monospace;
+
+  line-height:1.6;
+
+  border-bottom:1px solid var(--line);
+
+  text-decoration:none;
+
+}
+
+.sourceLink:after{
+
+  content:" ↗";
+
+}
+
+textarea{
+
+  min-height:160px;
+
+  resize:vertical;
+
+  font-family:"Source Serif 4",Georgia,serif;
+
+  line-height:1.7;
+
+}
+
+/* NETWORK */
+
+#mapBox{
+
+  position:relative;
+
+  width:100%;
+
+  height:min(65vh,620px);
+
+  overflow:hidden;
+
+  border:1px solid var(--line);
+
+  border-radius:9px;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      #211a10,
+      transparent 65%
+    ),
+    #0d0d0d;
+
+  background-size:auto;
+
+  margin:20px 0;
+
+}
+
+#network{
+
+  width:100%;
+
+  height:100%;
+
+  display:block;
+
+  touch-action:none;
+
+}
+
+.mapControls{
+
+  display:flex;
+
+  gap:8px;
+
+  margin-bottom:15px;
+
+}
+
+.mapControls button{
+  flex:1;
+}
+
+/* TIMELINE */
+
+.timeline{
+
+  position:relative;
+
+  border-left:1px solid #c8a86b55;
+
+  margin-left:9px;
+
+  padding-left:23px;
+
+}
+
+.event{
+
+  position:relative;
+
+  margin-bottom:30px;
+
+  cursor:pointer;
+
+}
+
+.event:before{
+
+  content:"";
+
+  position:absolute;
+
+  left:-29px;
+
+  top:5px;
+
+  width:10px;
+  height:10px;
+
+  background:var(--gold);
+
+  border-radius:50%;
+
+  box-shadow:0 0 12px #c8a86b55;
+
+}
+
+.eventYear{
+
+  font:12px "IBM Plex Mono",monospace;
+
+  color:var(--gold);
+
+  letter-spacing:2px;
+
+}
+
+.event h3{
+
+  font:18px Cinzel,Georgia,serif;
+
+  color:var(--light);
+
+  margin:9px 0;
+
+}
+
+.event p{
+
+  color:var(--muted);
+
+  font-size:15px;
+
+  line-height:1.6;
+
+}
+
+footer{
+
+  text-align:center;
+
+  color:#6c665c;
+
+  font:10px "IBM Plex Mono",monospace;
+
+  line-height:2;
+
+  letter-spacing:.8px;
+
+  margin:45px 0;
+
+}
+
+@media(max-width:650px){
+
+  main{
+    padding:0 15px;
+  }
+
+  .categories{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .files{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    padding-top:25px;
+  }
+
+  #seal{
+    width:155px;
+    height:155px;
+  }
+
+  .hero h1{
+    letter-spacing:.11em;
+  }
+
+  .readerBody{
+    padding:24px 19px 100px;
+  }
+
+  .readerBody p{
+    font-size:17px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  *{
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="brand">OCCULTUM</div>
+
+  <div class="online">ARCHIVE ONLINE</div>
+
+</header>
+
+<main>
+
+<section id="archivePage">
+
+  <div class="hero">
+
+    <canvas id="seal"
+      width="500" height="500"></canvas>
+
+    <h1>OCCULTUM</h1>
+
+    <div class="subtitle">
+      THE BLACK ARCHIVE
+    </div>
+
+    <div class="motto">
+      History. Power. Symbolism.
+    </div>
+
+    <div class="ornament">◆</div>
+
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <strong id="fileCount">00</strong>
+      <span>DOSSIERS</span>
+    </div>
+
+    <div class="stat">
+      <strong id="linkCount">00</strong>
+      <span>CONNECTIONS</span>
+    </div>
+
+    <div class="stat">
+      <strong id="saveCount">00</strong>
+      <span>SAVED</span>
+    </div>
+
+  </div>
+
+  <div class="searchRow">
+
+    <input id="search"
+      placeholder="Search the archive..."
+      autocomplete="off">
+
+    <button id="random" class="random"
+      aria-label="Random investigation">
+      ⚄
+    </button>
+
+  </div>
+
+  <div class="sectionTitle">
+    <h2>Collections</h2>
+    <span>01 — 06</span>
+  </div>
+
+  <div class="categories" id="categories"></div>
+
+  <div class="sectionTitle">
+    <h2>Investigation files</h2>
+    <span id="resultCount"></span>
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="files" id="files"></div>
+
+</section>
+
+<section id="networkPage" hidden>
+
+  <h2 class="pageHeading">
+    Connection Explorer
+  </h2>
+
+  <p class="description">
+    Explore related subjects. Drag to move the map,
+    tap a node to open its dossier, or select a
+    different investigation below.
+  </p>
+
+  <select id="networkSelect"></select>
+
+  <div id="mapBox">
+
+    <canvas id="network"></canvas>
+
+  </div>
+
+  <div class="mapControls">
+
+    <button id="zoomOut">− ZOOM</button>
+
+    <button id="resetMap">RESET</button>
+
+    <button id="zoomIn">+ ZOOM</button>
+
+  </div>
+
+  <div class="sectionTitle">
+    <h2>Connections</h2>
+  </div>
+
+  <div id="networkLinks" class="related"></div>
+
+  <p class="description">
+    Connections indicate a documented relationship
+    or a shared research topic. They do not establish
+    collaboration, common membership or hidden control.
+  </p>
+
+</section>
+
+<section id="timelinePage" hidden>
+
+  <h2 class="pageHeading">
+    Historical Timeline
+  </h2>
+
+  <p class="description">
+    Trace the archive through centuries of history.
+    Dates indicate relevant events, publications,
+    foundations or public disclosures.
+  </p>
+
+  <div id="timeline" class="timeline"></div>
+
+</section>
+
+<section id="savedPage" hidden>
+
+  <h2 class="pageHeading">
+    Personal Collection
+  </h2>
+
+  <p class="description">
+    Your bookmarked investigations are stored
+    locally on this device.
+  </p>
+
+  <div class="files" id="savedFiles"></div>
+
+</section>
+
+<section id="notesPage" hidden>
+
+  <h2 class="pageHeading">
+    Investigation Notebook
+  </h2>
+
+  <p class="description">
+    Record observations, research leads,
+    unanswered questions and source references.
+  </p>
+
+  <textarea id="notebook"
+    placeholder="Begin writing your research notes..."
+    style="min-height:300px"></textarea>
+
+  <p id="noteStatus"
+    class="mono muted"
+    style="font-size:11px"></p>
+
+  <button id="exportNotes">
+    ↓ EXPORT RESEARCH NOTES
+  </button>
+
+  <div class="sectionTitle">
+    <h2>File annotations</h2>
+  </div>
+
+  <div id="annotations" class="related"></div>
+
+  <p class="description">
+    Notes use browser storage, not an encrypted vault.
+    Export a backup before clearing website data.
+  </p>
+
+</section>
+
+<footer>
+
+  OCCULTUM · THE BLACK ARCHIVE<br>
+  INDEPENDENT RESEARCH COLLECTION<br>
+  VERSION 1.0 — GENESIS
+
+</footer>
+
+</main>
+
+<nav>
+
+  <button data-page="archive" class="active">
+    <i>▦</i>
+    ARCHIVE
+  </button>
+
+  <button data-page="network">
+    <i>⌬</i>
+    NETWORK
+  </button>
+
+  <button data-page="timeline">
+    <i>◷</i>
+    TIMELINE
+  </button>
+
+  <button data-page="saved">
+    <i>◇</i>
+    SAVED
+  </button>
+
+  <button data-page="notes">
+    <i>✎</i>
+    NOTES
+  </button>
+
+</nav>
+
+<section id="reader" hidden>
+
+  <div class="readerBar">
+
+    <button id="closeReader">
+      ← ARCHIVE
+    </button>
+
+    <button id="bookmark">
+      ◇ SAVE FILE
+    </button>
+
+  </div>
+
+  <article class="readerBody"
+    id="readerBody"></article>
+
+</section>
+
+<script>
+
+const $ = id=>document.getElementById(id);
+
+const categories = [
+
+  {
+    id:"Dynasties",
+    symbol:"♜",
+    title:"Dynasties"
+  },
+
+  {
+    id:"Orders",
+    symbol:"△",
+    title:"Secret Orders"
+  },
+
+  {
+    id:"Symbolism",
+    symbol:"☉",
+    title:"Symbolism"
+  },
+
+  {
+    id:"Technology",
+    symbol:"⌬",
+    title:"Technology"
+  },
+
+  {
+    id:"Operations",
+    symbol:"◈",
+    title:"Operations"
+  },
+
+  {
+    id:"Mysteries",
+    symbol:"꩜",
+    title:"Mysteries"
+  }
+
+];
+
+/* =====================================================
+   OCCULTUM — ARCHIVE DATABASE
+   ===================================================== */
+
+const files = [
+
+{
+  id:1,
+  title:"The Thirteen Bloodlines",
+  category:"Dynasties",
+  year:1995,
+  status:"Unverified",
+
+  summary:
+    "The origins of a theory alleging hereditary control by thirteen elite families.",
+
+  history:
+    "The modern thirteen bloodlines narrative was popularized by conspiracy author Fritz Springmeier during the 1990s. His writings combined historical banking dynasties, aristocratic genealogy, religious speculation and allegations of secret societies.",
+
+  investigation:
+    "The theory proposes that a small collection of family lines has maintained coordinated influence over international politics and finance for generations. Different versions circulate online, and their lists, genealogies and interpretations are not consistent. Historical aristocratic intermarriage and inherited wealth are real phenomena, but they do not demonstrate a unified clandestine organization.",
+
+  evidence:
+    "No reliable evidence establishes the alleged thirteen-family control structure. Some versions recycle antisemitic conspiracy narratives and fabricated genealogies. Original conspiracy publications are evidence of the theory's development, not proof of its allegations.",
+
+  research:
+    "Compare primary genealogical records, the history of banking, actual ownership documents and the publication history of the theory.",
+
+  sources:[
+    ["USHMM — History of antisemitic conspiracy propaganda",
+    "https://encyclopedia.ushmm.org/content/en/article/protocols-of-the-elders-of-zion"]
+  ]
+},
+
+{
+  id:2,
+  title:"House of Medici",
+  category:"Dynasties",
+  year:1397,
+  status:"Documented",
+
+  summary:
+    "The Florentine banking dynasty that influenced Renaissance politics, religion and art.",
+
+  history:
+    "Giovanni di Bicci de' Medici established the Medici Bank in 1397. Through banking relationships, political alliances and patronage, the family became one of the most influential forces in Florence.",
+
+  investigation:
+    "Cosimo de' Medici and Lorenzo the Magnificent supported artists and intellectuals. Members of the family later became popes, including Leo X and Clement VII. Medici patronage also helped create the intellectual environment in which ancient philosophical and Hermetic texts were translated.",
+
+  evidence:
+    "The family's political and financial influence is extensively documented. Claims that the Medici secretly control modern institutions require separate evidence and should not be inferred from Renaissance history.",
+
+  research:
+    "Investigate papal banking, Renaissance patronage, the Pazzi conspiracy and the Medici coat of arms.",
+
+  sources:[
+    ["Britannica — Medici family",
+    "https://www.britannica.com/topic/Medici-family"]
+  ]
+},
+
+{
+  id:3,
+  title:"The Rockefeller Dynasty",
+  category:"Dynasties",
+  year:1870,
+  status:"Documented",
+
+  summary:
+    "Oil monopolies, industrial wealth, philanthropy and institutional influence.",
+
+  history:
+    "John D. Rockefeller founded Standard Oil in 1870. The company developed extraordinary influence over American oil refining and distribution during the late nineteenth century.",
+
+  investigation:
+    "The Rockefeller fortune supported universities, medical research, philanthropic foundations and international development. Standard Oil was broken up following the United States Supreme Court's 1911 antitrust decision.",
+
+  evidence:
+    "The accumulation and institutional use of Rockefeller wealth are documented. Allegations that the family secretly controls all medicine or world governments are not established by those records.",
+
+  research:
+    "Examine antitrust proceedings, foundation grants, historical corporate ownership and philanthropic archives.",
+
+  sources:[
+    ["Rockefeller Archive Center",
+    "https://rockarch.org/"],
+    ["Rockefeller Foundation",
+    "https://www.rockefellerfoundation.org/"]
+  ]
+},
+
+{
+  id:4,
+  title:"The Rothschild Banking Network",
+  category:"Dynasties",
+  year:1798,
+  status:"Documented",
+
+  summary:
+    "The development of a multinational European banking family and the myths surrounding it.",
+
+  history:
+    "Mayer Amschel Rothschild and his sons developed a banking network spanning several European financial centres. The family participated in government finance, bond markets and international investment.",
+
+  investigation:
+    "Their cross-border communications and financing activities became the subject of enduring legends. A frequently repeated story alleges fraudulent manipulation of markets following the Battle of Waterloo. The sensational versions are not supported by reliable historical evidence.",
+
+  evidence:
+    "The banking dynasty is historical. Claims of collective Jewish control or secret Rothschild ownership of every central bank are false conspiracy narratives. Financial influence should be assessed through actual transactions and ownership records.",
+
+  research:
+    "Compare nineteenth-century banking records with later political propaganda and modern ownership disclosures.",
+
+  sources:[
+    ["The Rothschild Archive",
+    "https://www.rothschildarchive.org/"]
+  ]
+},
+
+{
+  id:5,
+  title:"The House of Habsburg",
+  category:"Dynasties",
+  year:1273,
+  status:"Documented",
+
+  summary:
+    "Royal marriages, hereditary power and the formation of European empires.",
+
+  history:
+    "The Habsburg dynasty rose to European prominence with the election of Rudolf I as King of the Romans in 1273. Over subsequent centuries, its members ruled extensive territories across Europe.",
+
+  investigation:
+    "The dynasty accumulated influence through marriage alliances, inheritance and military power. Extensive intermarriage within aristocratic families has also made the Habsburgs a subject of genealogical and medical history.",
+
+  evidence:
+    "Dynastic intermarriage is extensively documented. Shared royal ancestry does not establish a unified modern conspiracy.",
+
+  research:
+    "Study marriage treaties, succession disputes and the political structure of the Holy Roman Empire.",
+
+  sources:[
+    ["Britannica — House of Habsburg",
+    "https://www.britannica.com/topic/House-of-Habsburg"]
+  ]
+},
+
+{
+  id:6,
+  title:"The Bavarian Illuminati",
+  category:"Orders",
+  year:1776,
+  status:"Documented",
+
+  summary:
+    "Adam Weishaupt's secret society and its transformation into a global conspiracy legend.",
+
+  history:
+    "Adam Weishaupt founded the Order of the Illuminati in Ingolstadt, Bavaria, on May 1, 1776. The organization promoted Enlightenment ideas and sought influence through an organized system of recruitment.",
+
+  investigation:
+    "The order developed connections with some Masonic circles. Bavarian authorities prohibited secret societies during the 1780s and suppressed the organization. Later authors attributed revolutionary movements and international events to its alleged survival.",
+
+  evidence:
+    "The eighteenth-century organization existed. Reliable evidence does not establish that it survived as an organization secretly governing the modern world.",
+
+  research:
+    "Compare original Bavarian prohibitions, recovered correspondence and nineteenth-century conspiracy literature.",
+
+  sources:[
+    ["Britannica — Illuminati",
+    "https://www.britannica.com/topic/illuminati-group-designation"]
+  ]
+},
+
+{
+  id:7,
+  title:"Freemasonry",
+  category:"Orders",
+  year:1717,
+  status:"Documented",
+
+  summary:
+    "Fraternal lodges, ritual symbolism and the history of Masonic secrecy.",
+
+  history:
+    "Modern organized Freemasonry is conventionally associated with the establishment of a Grand Lodge in London in 1717, although earlier lodge records exist.",
+
+  investigation:
+    "Masonic organizations use rituals, degrees and architectural symbolism to convey moral teachings. Lodges have historically included influential political, military and cultural figures. Different jurisdictions operate independently.",
+
+  evidence:
+    "Membership and private rituals are historical facts. The existence of members in influential institutions is not evidence that all those institutions are directed by a single Masonic authority.",
+
+  research:
+    "Study lodge constitutions, published ritual histories and the development of the square and compasses.",
+
+  sources:[
+    ["United Grand Lodge of England",
+    "https://www.ugle.org.uk/"],
+    ["Britannica — Freemasonry",
+    "https://www.britannica.com/topic/Freemasonry"]
+  ]
+},
+
+{
+  id:8,
+  title:"Skull and Bones",
+  category:"Orders",
+  year:1832,
+  status:"Documented",
+
+  summary:
+    "Yale University's private senior society, its members and political connections.",
+
+  history:
+    "Skull and Bones was founded at Yale University in 1832. Its private membership practices and distinctive meeting building, known as the Tomb, have encouraged extensive public speculation.",
+
+  investigation:
+    "Several prominent political and business figures have been members. The organization became particularly visible during the 2004 United States presidential election because both major-party candidates had belonged to it.",
+
+  evidence:
+    "The society and many memberships are documented. Claims of coordinated government control require evidence beyond shared membership.",
+
+  research:
+    "Compare public biographies, university records and contemporary reporting about elite university societies.",
+
+  sources:[
+    ["Yale University Library",
+    "https://library.yale.edu/"]
+  ]
+},
+
+{
+  id:9,
+  title:"Bohemian Grove",
+  category:"Orders",
+  year:1872,
+  status:"Documented",
+
+  summary:
+    "A private California retreat, its influential guests and the Cremation of Care ceremony.",
+
+  history:
+    "The Bohemian Club was founded in San Francisco in 1872. Its private summer gathering takes place at Bohemian Grove in Northern California.",
+
+  investigation:
+    "The gathering has attracted political leaders, executives and artists. Its theatrical Cremation of Care ceremony includes a large owl-shaped structure and a staged symbolic performance.",
+
+  evidence:
+    "The retreat and ceremony are documented. Claims of literal human sacrifice or supernatural activity are unsupported. The gathering can legitimately be studied as a site of elite social networking.",
+
+  research:
+    "Examine historical club publications, investigative reporting and the distinction between symbolic theatre and literal claims.",
+
+  sources:[
+    ["Internet Archive — Bohemian Club research collection",
+    "https://archive.org/search?query=Bohemian+Club"]
+  ]
+},
+
+{
+  id:10,
+  title:"Bilderberg Meetings",
+  category:"Orders",
+  year:1954,
+  status:"Documented",
+
+  summary:
+    "Private international conferences involving political, academic and corporate leaders.",
+
+  history:
+    "The first Bilderberg conference was held in 1954 at the Hotel de Bilderberg in the Netherlands. It was established to encourage dialogue between European and North American participants.",
+
+  investigation:
+    "Meetings operate under the Chatham House Rule, which permits use of information without identifying individual speakers. Participant lists and general discussion topics are published for many meetings.",
+
+  evidence:
+    "The conferences are real and their limited transparency attracts legitimate scrutiny. Claims that they constitute a binding global government are unsubstantiated.",
+
+  research:
+    "Compare participant lists, topics, subsequent policy developments and documented institutional decisions.",
+
+  sources:[
+    ["Official Bilderberg Meetings archive",
+    "https://www.bilderbergmeetings.org/"]
+  ]
+},
+
+{
+  id:11,
+  title:"The Eye of Providence",
+  category:"Symbolism",
+  year:1782,
+  status:"Interpretation",
+
+  summary:
+    "The all-seeing eye, religious imagery and the unfinished pyramid on the Great Seal.",
+
+  history:
+    "The Eye of Providence developed within religious and artistic traditions as an image of divine observation. It appears on the reverse of the Great Seal of the United States, adopted in 1782.",
+
+  investigation:
+    "The image has appeared in Christian artwork, fraternal symbolism, architecture and popular culture. The American seal combines the eye with an unfinished pyramid and Latin inscriptions.",
+
+  evidence:
+    "The imagery is documented, but its meaning depends on historical context. The appearance of an eye or triangle does not independently identify an Illuminati or Masonic affiliation.",
+
+  research:
+    "Compare early seal proposals, contemporary explanations and religious artwork predating the American design.",
+
+  sources:[
+    ["U.S. Department of State",
+    "https://www.state.gov/"],
+    ["U.S. National Archives",
+    "https://www.archives.gov/"]
+  ]
+},
+
+{
+  id:12,
+  title:"The Ouroboros",
+  category:"Symbolism",
+  year:-1200,
+  status:"Interpretation",
+
+  summary:
+    "The ancient serpent consuming its own tail and recurring ideas of eternity and renewal.",
+
+  history:
+    "Early examples of circular serpent imagery appear in ancient Egyptian funerary contexts. The motif later appeared in Greek, Gnostic and alchemical traditions.",
+
+  investigation:
+    "The Ouroboros has represented cycles of destruction and renewal, unity, eternity and the relationship between opposites. Contemporary interpretations often draw on much later philosophical traditions.",
+
+  evidence:
+    "The historical motif is real. Its appearance across cultures does not establish a single continuous secret organization.",
+
+  research:
+    "Compare Egyptian funerary artwork, Greek alchemical manuscripts and Renaissance illustrations.",
+
+  sources:[
+    ["Britannica — Ouroboros",
+    "https://www.britannica.com/topic/Ouroboros"],
+    ["British Museum collection",
+    "https://www.britishmuseum.org/collection"]
+  ]
+},
+
+{
+  id:13,
+  title:"The Zuckerberg Hoodie",
+  category:"Technology",
+  year:2010,
+  status:"Disputed",
+
+  summary:
+    "The unusual circular graphic revealed inside Mark Zuckerberg's hoodie during the D8 interview.",
+
+  history:
+    "During the D8 technology conference in June 2010, Mark Zuckerberg participated in an interview with Walt Mossberg and Kara Swisher. He removed his hoodie during a discussion that included Facebook's privacy practices.",
+
+  investigation:
+    "The inside lining displayed a circular company graphic with interconnected elements and wording relating to Facebook's mission. The design prompted comments during the interview, including a joking comparison with the Illuminati. Later online discussions interpreted the graphic as occult symbolism.",
+
+  evidence:
+    "The interview and graphic are documented. Claims that the hoodie proves membership in a secret society remain unsubstantiated. Visible nervousness, sweating or discomfort cannot establish deception or concealed affiliation.",
+
+  research:
+    "Locate the original full D8 interview. Compare the visible lettering and structure with contemporary reporting and Facebook's stated company mission.",
+
+  sources:[
+    ["Find original D8 interview footage",
+    "https://www.youtube.com/results?search_query=Mark+Zuckerberg+D8+2010+hoodie+interview"],
+    ["Search contemporary reporting",
+    "https://www.google.com/search?q=Zuckerberg+hoodie+D8+June+2010+Facebook"]
+  ]
+},
+
+{
+  id:14,
+  title:"DARPA LifeLog and Facebook",
+  category:"Technology",
+  year:2004,
+  status:"Unverified",
+
+  summary:
+    "The chronological coincidence between a government research program and Facebook's launch.",
+
+  history:
+    "DARPA's LifeLog proposal sought to investigate technologies for recording and organizing aspects of an individual's experiences. The program generated privacy concerns and was cancelled in early 2004.",
+
+  investigation:
+    "Facebook launched at Harvard on February 4, 2004. Public reporting about LifeLog's cancellation appeared at approximately the same time, producing speculation that Facebook was a continuation of the project.",
+
+  evidence:
+    "Both historical events are documented. Their timing does not establish technology transfer, common management or a covert relationship. No reliable evidence establishes Facebook as a direct continuation of LifeLog.",
+
+  research:
+    "Compare original DARPA descriptions, cancellation reporting, early Facebook development records and founding documentation.",
+
+  sources:[
+    ["Wired — Pentagon Kills LifeLog Project",
+    "https://www.wired.com/2004/02/pentagon-kills-lifelog-project/"],
+    ["DARPA",
+    "https://www.darpa.mil/"]
+  ]
+},
+
+{
+  id:15,
+  title:"Cambridge Analytica",
+  category:"Technology",
+  year:2018,
+  status:"Documented",
+
+  summary:
+    "Facebook data collection, political consulting and the controversy over voter profiling.",
+
+  history:
+    "In 2018, reporting revealed extensive use of Facebook user information by political consulting firm Cambridge Analytica. Data had been gathered through a third-party application.",
+
+  investigation:
+    "The scandal triggered investigations into consent, political advertising, platform oversight and the use of personal information. It became an important case study in the relationship between social media and political campaigning.",
+
+  evidence:
+    "Unauthorized or inadequately disclosed data practices were documented by investigations and regulators. Claims about the precise number of votes changed by psychological profiling remain difficult to demonstrate.",
+
+  research:
+    "Read regulatory findings, parliamentary testimony and contemporaneous reporting.",
+
+  sources:[
+    ["US Federal Trade Commission",
+    "https://www.ftc.gov/"],
+    ["UK Information Commissioner's Office",
+    "https://ico.org.uk/"]
+  ]
+},
+
+{
+  id:16,
+  title:"The Meta Infinity Symbol",
+  category:"Symbolism",
+  year:2021,
+  status:"Interpretation",
+
+  summary:
+    "Facebook's rebranding, a continuous blue loop and competing interpretations of corporate symbolism.",
+
+  history:
+    "Facebook announced its corporate rebranding to Meta in October 2021. The company introduced a continuous looping blue emblem designed to operate across different digital environments.",
+
+  investigation:
+    "The symbol can resemble an infinity sign or a stylized M depending on its orientation. Online interpretations have compared it with ancient cyclical motifs and other geometric emblems.",
+
+  evidence:
+    "Meta's published design explanation describes its corporate branding objectives. Visual similarity to an older symbol does not demonstrate historical continuity or concealed religious intent.",
+
+  research:
+    "Compare the official brand announcement, design documentation and historical uses of the infinity sign.",
+
+  sources:[
+    ["Meta — Introducing Meta",
+    "https://about.fb.com/news/2021/10/facebook-company-is-now-meta/"]
+  ]
+},
+
+{
+  id:17,
+  title:"Project MKUltra",
+  category:"Operations",
+  year:1953,
+  status:"Documented",
+
+  summary:
+    "The CIA's secret behavioral research program and experiments involving unwitting participants.",
+
+  history:
+    "MKUltra was a CIA research program established in 1953. It investigated substances and psychological techniques in the context of intelligence and interrogation research.",
+
+  investigation:
+    "Some experiments involved participants who did not provide informed consent. Records were destroyed in 1973, but surviving documents and congressional investigations revealed significant details during the 1970s.",
+
+  evidence:
+    "The program and unethical experiments are documented. Claims that the research produced reliable supernatural or remotely controlled human behavior are not established by the surviving evidence.",
+
+  research:
+    "Examine the 1977 Senate hearing, Church Committee findings and surviving declassified files.",
+
+  sources:[
+    ["CIA Freedom of Information Act Reading Room",
+    "https://www.cia.gov/readingroom/"],
+    ["United States Senate Intelligence Committee",
+    "https://www.intelligence.senate.gov/"]
+  ]
+},
+
+{
+  id:18,
+  title:"Operation Northwoods",
+  category:"Operations",
+  year:1962,
+  status:"Documented",
+
+  summary:
+    "Rejected American military proposals concerning potential pretexts for intervention in Cuba.",
+
+  history:
+    "In March 1962, the United States Joint Chiefs of Staff prepared proposals for creating circumstances that might justify military intervention in Cuba.",
+
+  investigation:
+    "The proposals later became publicly available through declassification. They are frequently discussed in debates about government secrecy, public accountability and the ethics of military planning.",
+
+  evidence:
+    "The proposals are authentic historical documents. They were not implemented. Their existence does not automatically validate unrelated allegations about later events.",
+
+  research:
+    "Read the original memorandum and distinguish proposed actions from approved or executed operations.",
+
+  sources:[
+    ["National Security Archive — Northwoods documents",
+    "https://nsarchive2.gwu.edu/news/20010430/"]
+  ]
+},
+
+{
+  id:19,
+  title:"Operation Paperclip",
+  category:"Operations",
+  year:1945,
+  status:"Documented",
+
+  summary:
+    "The recruitment of German scientists and engineers by the United States after World War II.",
+
+  history:
+    "Following the Second World War, American authorities recruited German scientists and technical specialists for military and scientific programs.",
+
+  investigation:
+    "Some recruited individuals had substantial connections with the Nazi regime. Their involvement in American research generated serious ethical questions about accountability and Cold War priorities.",
+
+  evidence:
+    "The recruitment program is historically documented. Its existence should not be used as automatic support for unrelated claims concerning secret technologies or hidden civilizations.",
+
+  research:
+    "Consult government recruitment records and historical biographies of the scientists involved.",
+
+  sources:[
+    ["US National Archives",
+    "https://www.archives.gov/"],
+    ["NASA History",
+    "https://www.nasa.gov/history/"]
+  ]
+},
+
+{
+  id:20,
+  title:"COINTELPRO",
+  category:"Operations",
+  year:1956,
+  status:"Documented",
+
+  summary:
+    "The FBI's covert domestic counterintelligence campaigns against political organizations.",
+
+  history:
+    "The FBI operated COINTELPRO between 1956 and 1971. Its activities targeted organizations and individuals across several political movements.",
+
+  investigation:
+    "Public disclosures exposed surveillance, disruption and efforts to undermine activists. Congressional investigations examined abuses of intelligence authority and violations of civil liberties.",
+
+  evidence:
+    "COINTELPRO is documented through official records and investigations. Specific claims about present-day operations require their own contemporary evidence.",
+
+  research:
+    "Review FBI historical files and the Church Committee's findings.",
+
+  sources:[
+    ["FBI Vault — COINTELPRO",
+    "https://vault.fbi.gov/cointel-pro"]
+  ]
+},
+
+{
+  id:21,
+  title:"Project Stargate",
+  category:"Operations",
+  year:1978,
+  status:"Documented",
+
+  summary:
+    "Government-funded investigations into remote viewing and alleged psychic intelligence gathering.",
+
+  history:
+    "Beginning in the 1970s, United States agencies supported research into purported remote viewing abilities. Several related programs were later associated with the Stargate name.",
+
+  investigation:
+    "Researchers investigated whether participants could describe distant locations without conventional access. The program was ultimately terminated following a 1995 evaluation.",
+
+  evidence:
+    "Government funding and experiments are documented. Their existence does not establish psychic abilities. Evaluations did not demonstrate reliable operational intelligence value.",
+
+  research:
+    "Compare original experiment reports with independent methodological reviews and the 1995 evaluation.",
+
+  sources:[
+    ["CIA Reading Room — STARGATE collection",
+    "https://www.cia.gov/readingroom/collection/stargate"]
+  ]
+},
+
+{
+  id:22,
+  title:"The Georgia Guidestones",
+  category:"Mysteries",
+  year:1980,
+  status:"Disputed",
+
+  summary:
+    "An anonymously commissioned granite monument and the controversy surrounding its inscriptions.",
+
+  history:
+    "The Georgia Guidestones were erected in Elbert County, Georgia, in 1980. The monument displayed inscriptions in multiple languages concerning population, governance and humanity's relationship with nature.",
+
+  investigation:
+    "The commissioning individual used the pseudonym R. C. Christian. The monument attracted extensive speculation about its authorship and intended meaning. It was damaged by an explosion in July 2022 and subsequently demolished.",
+
+  evidence:
+    "The inscriptions, location and destruction are documented. Public claims identifying the monument as a binding plan adopted by powerful international organizations have not been established.",
+
+  research:
+    "Compare historical photographs, construction interviews, original inscriptions and local reporting.",
+
+  sources:[
+    ["New Georgia Encyclopedia",
+    "https://www.georgiaencyclopedia.org/"]
+  ]
+},
+
+{
+  id:23,
+  title:"Denver International Airport",
+  category:"Mysteries",
+  year:1995,
+  status:"Disputed",
+
+  summary:
+    "An airport's unusual artwork, underground infrastructure and enduring conspiracy legends.",
+
+  history:
+    "Denver International Airport opened in 1995. Its large grounds, public art installations and construction history generated an unusual number of conspiracy theories.",
+
+  investigation:
+    "Frequently discussed objects include the blue Mustang sculpture, murals, a dedication plaque and underground service infrastructure. The airport has acknowledged and humorously referenced its own conspiracy culture.",
+
+  evidence:
+    "The artwork and infrastructure are real. Claims of a secret world-government headquarters or extraordinary underground facilities remain unsubstantiated.",
+
+  research:
+    "Read artists' explanations, official airport records and construction histories.",
+
+  sources:[
+    ["Denver International Airport",
+    "https://www.flydenver.com/"]
+  ]
+},
+
+{
+  id:24,
+  title:"The Voynich Manuscript",
+  category:"Mysteries",
+  year:1420,
+  status:"Disputed",
+
+  summary:
+    "A mysterious illustrated manuscript containing an unidentified writing system.",
+
+  history:
+    "The Voynich Manuscript is an illustrated codex held by Yale University's Beinecke Library. Radiocarbon dating places its parchment in the early fifteenth century.",
+
+  investigation:
+    "Its pages contain unfamiliar writing, botanical illustrations, astronomical diagrams and unusual human figures. Researchers have proposed numerous explanations for its language and purpose.",
+
+  evidence:
+    "The manuscript is genuine as a historical physical object. No reading has achieved broad scholarly acceptance. Its authorship and intended purpose remain uncertain.",
+
+  research:
+    "Explore the high-resolution digital manuscript, provenance records and published historical scholarship.",
+
+  sources:[
+    ["Yale Digital Collections — Voynich Manuscript",
+    "https://collections.library.yale.edu/catalog/2002046"]
+  ]
+},
+
+{
+  id:25,
+  title:"The Pazzi Conspiracy",
+  category:"Dynasties",
+  year:1478,
+  status:"Documented",
+
+  summary:
+    "The assassination attempt against the Medici brothers in Renaissance Florence.",
+
+  history:
+    "On April 26, 1478, conspirators attacked Lorenzo and Giuliano de' Medici during Mass at Florence Cathedral. Giuliano was killed and Lorenzo survived.",
+
+  investigation:
+    "The plot involved members of the Pazzi family and other opponents of Medici political dominance. Its aftermath intensified conflict between Florence and the papacy.",
+
+  evidence:
+    "Unlike many speculative claims associated with Renaissance banking families, this was a documented political conspiracy. The precise knowledge and responsibility of every senior participant remain matters for historical analysis.",
+
+  research:
+    "Study diplomatic correspondence, Florentine political chronicles and the changing relationship between the Medici and the papacy.",
+
+  sources:[
+    ["Britannica — Pazzi conspiracy",
+    "https://www.britannica.com/event/Pazzi-conspiracy"]
+  ]
+}
+
+];
+
+/* =====================================================
+   RESEARCH CONNECTIONS
+   ===================================================== */
+
+const connections = [
+
+  [1,2,"Historical dynasty versus bloodline theories"],
+  [1,3,"Inherited wealth and conspiracy narratives"],
+  [1,4,"Banking myths and conspiracy literature"],
+  [1,5,"Royal genealogy and hereditary power"],
+  [1,6,"Secret society conspiracy literature"],
+
+  [2,5,"European dynastic history"],
+  [2,25,"Direct historical relationship: Florence, 1478"],
+  [2,24,"Shared Renaissance-era research context"],
+
+  [3,4,"Comparative history of financial dynasties"],
+  [3,10,"Research topic: wealth and elite institutions"],
+
+  [6,7,"Historical recruitment among some Masonic circles"],
+  [6,11,"Modern symbolic interpretations"],
+  [6,13,"Illuminati comparison made during the interview"],
+
+  [7,8,"Comparative history of fraternal organizations"],
+  [7,11,"Historical use of eye imagery"],
+  [7,23,"Masonic imagery on an airport dedication plaque"],
+
+  [8,9,"Comparative research: private elite societies"],
+  [9,10,"Private gatherings of influential individuals"],
+
+  [11,12,"Comparative study of historical symbols"],
+  [11,13,"Modern interpretations of corporate symbolism"],
+
+  [12,16,"Comparative interpretation of continuous loops"],
+
+  [13,14,"Facebook history and early development"],
+  [13,15,"Facebook and public privacy controversies"],
+  [13,16,"Facebook corporate identity and rebranding"],
+
+  [14,15,"Research topic: personal data collection"],
+
+  [17,18,"Declassified Cold War government records"],
+  [17,19,"Comparative study of research ethics"],
+  [17,20,"Congressional investigations of intelligence abuses"],
+  [17,21,"Government-funded behavioral research"],
+
+  [18,20,"Historical oversight of government agencies"],
+
+  [22,23,"Modern monument conspiracy theories"],
+
+  [22,11,"Interpretations of public monuments"],
+
+  [23,11,"Public art and symbolic interpretation"]
+
+];
+
+/* =====================================================
+   LOCAL STORAGE
+   ===================================================== */
+
+function read(key,fallback){
+
+  try{
+
+    const value = localStorage.getItem(key);
+
+    return value===null?
+      fallback:JSON.parse(value);
+
+  }catch{
+
+    return fallback;
+
+  }
+
+}
+
+function write(key,value){
+
+  try{
+
+    localStorage.setItem(
+      key,JSON.stringify(value)
+    );
+
+    return true;
+
+  }catch{
+
+    return false;
+
+  }
+
+}
+
+let saved = read("occultum_saved",[]);
+
+let annotations = read("occultum_annotations",{});
+
+let selectedCategory = "";
+
+let selectedStatus = "";
+
+let currentFile = null;
+
+let previousScroll = 0;
+
+function element(tag,text,className){
+
+  const node = document.createElement(tag);
+
+  if(text!==undefined){
+
+    node.textContent = text;
+
+  }
+
+  if(className){
+
+    node.className = className;
+
+  }
+
+  return node;
+
+}
+
+function pad(number){
+
+  return String(number).padStart(3,"0");
+
+}
+
+function yearText(year){
+
+  return year<0?
+    Math.abs(year)+" BCE":String(year);
+
+}
+
+function getFile(id){
+
+  return files.find(f=>f.id===Number(id));
+
+}
+
+function relations(id){
+
+  return connections
+
+    .filter(c=>c[0]===id||c[1]===id)
+
+    .map(c=>({
+
+      file:getFile(c[0]===id?c[1]:c[0]),
+
+      reason:c[2]
+
+    }))
+
+    .filter(item=>item.file);
+
+}
+
+/* =====================================================
+   ARCHIVE RENDERING
+   ===================================================== */
+
+function updateStats(){
+
+  $("fileCount").textContent =
+    String(files.length).padStart(2,"0");
+
+  $("linkCount").textContent =
+    String(connections.length).padStart(2,"0");
+
+  $("saveCount").textContent =
+    String(saved.length).padStart(2,"0");
+
+}
+
+function renderCategories(){
+
+  const box = $("categories");
+
+  box.replaceChildren();
+
+  categories.forEach((category,i)=>{
+
+    const button = element(
+      "button",
+      undefined,
+      "category"
+    );
+
+    if(selectedCategory===category.id){
+
+      button.classList.add("active");
+
+    }
+
+    const count = files.filter(
+      f=>f.category===category.id
+    ).length;
+
+    button.append(
+
+      element(
+        "span",
+        "0"+(i+1),
+        "number"
+      ),
+
+      element(
+        "span",
+        category.symbol,
+        "symbol"
+      ),
+
+      element(
+        "strong",
+        category.title
+      ),
+
+      element(
+        "small",
+        count+" INVESTIGATIONS"
+      )
+
+    );
+
+    button.onclick = ()=>{
+
+      selectedCategory =
+        selectedCategory===category.id?
+          "":category.id;
+
+      renderCategories();
+
+      renderFiles();
+
+      $("filters").scrollIntoView({
+        block:"start"
+      });
+
+    };
+
+    box.append(button);
+
+  });
+
+}
+
+function renderFilters(){
+
+  const box = $("filters");
+
+  box.replaceChildren();
+
+  const options = [
+
+    "All",
+
+    "Documented",
+
+    "Disputed",
+
+    "Unverified",
+
+    "Interpretation"
+
+  ];
+
+  options.forEach(label=>{
+
+    const button = element(
+      "button",label.toUpperCase()
+    );
+
+    const value = label==="All"?"":label;
+
+    if(value===selectedStatus){
+
+      button.classList.add("active");
+
+    }
+
+    button.onclick = ()=>{
+
+      selectedStatus = value;
+
+      if(!value){
+
+        selectedCategory = "";
+
+        renderCategories();
+
+      }
+
+      renderFilters();
+
+      renderFiles();
+
+    };
+
+    box.append(button);
+
+  });
+
+}
+
+function fileCard(file){
+
+  const card = element(
+    "article",
+    undefined,
+    "file"
+  );
+
+  card.tabIndex = 0;
+
+  card.setAttribute("role","button");
+
+  const top = element(
+    "div",
+    undefined,
+    "fileTop"
+  );
+
+  top.append(
+
+    element(
+
+      "span",
+
+      "FILE № "+pad(file.id),
+
+      "fileID"
+
+    ),
+
+    element(
+
+      "span",
+
+      file.status.toUpperCase(),
+
+      "badge "+file.status
+
+    )
+
+  );
+
+  const bottom = element(
+    "div",
+    undefined,
+    "fileBottom"
+  );
+
+  bottom.append(
+
+    element(
+      "span",
+      file.category.toUpperCase()+
+      " · "+yearText(file.year)
+    ),
+
+    element(
+      "span",
+      saved.includes(file.id)?"★":"→",
+      "arrow"
+    )
+
+  );
+
+  card.append(
+
+    top,
+
+    element("h3",file.title),
+
+    element("p",file.summary),
+
+    bottom
+
+  );
+
+  card.onclick = ()=>openFile(file.id);
+
+  card.onkeydown = e=>{
+
+    if(e.key==="Enter"||e.key===" "){
+
+      e.preventDefault();
+
+      openFile(file.id);
+
+    }
+
+  };
+
+  return card;
+
+}
+
+function renderFiles(){
+
+  const query = $("search").value
+    .trim().toLowerCase();
+
+  const results = files.filter(file=>{
+
+    const content = [
+
+      file.title,
+      file.category,
+      file.summary,
+      file.history,
+      file.investigation,
+      file.evidence,
+      file.research,
+      file.year,
+      file.status
+
+    ].join(" ").toLowerCase();
+
+    return (
+
+      (!selectedCategory||
+        file.category===selectedCategory)&&
+
+      (!selectedStatus||
+        file.status===selectedStatus)&&
+
+      (!query||content.includes(query))
+
+    );
+
+  });
+
+  const box = $("files");
+
+  box.replaceChildren();
+
+  $("resultCount").textContent =
+    results.length+" FILES";
+
+  if(!results.length){
+
+    box.append(
+
+      element(
+        "p",
+        "No matching investigations.",
+        "empty"
+      )
+
+    );
+
+  }
+
+  results.forEach(file=>{
+
+    box.append(fileCard(file));
+
+  });
+
+}
+
+$("search").oninput = renderFiles;
+
+$("random").onclick = ()=>{
+
+  const file = files[
+    Math.floor(Math.random()*files.length)
+  ];
+
+  openFile(file.id);
+
+};
+
+/* =====================================================
+   DOSSIER READER
+   ===================================================== */
+
+function openFile(id){
+
+  const file = getFile(id);
+
+  if(!file) return;
+
+  currentFile = file;
+
+  if($("reader").hidden){
+
+    previousScroll = window.scrollY;
+
+  }
+
+  $("reader").hidden = false;
+
+  document.body.style.overflow = "hidden";
+
+  const box = $("readerBody");
+
+  box.replaceChildren();
+
+  const top = element(
+    "div",undefined,"fileTop"
+  );
+
+  top.append(
+
+    element(
+      "span",
+      "DOSSIER № "+pad(file.id),
+      "fileID"
+    ),
+
+    element(
+      "span",
+      file.status.toUpperCase(),
+      "badge "+file.status
+    )
+
+  );
+
+  box.append(
+
+    top,
+
+    element("h1",file.title)
+
+  );
+
+  const meta = element(
+    "div",undefined,"metadata"
+  );
+
+  meta.append(
+
+    element(
+      "div",
+      "COLLECTION: "+
+      file.category.toUpperCase()
+    ),
+
+    element(
+      "div",
+      "REFERENCE YEAR: "+
+      yearText(file.year)
+    ),
+
+    element(
+      "div",
+      "RELATED FILES: "+
+      relations(file.id).length
+    ),
+
+    element(
+      "div",
+      "ACCESS: PUBLIC RESEARCH"
+    )
+
+  );
+
+  box.append(
+
+    meta,
+
+    element("p",file.summary),
+
+    element("h2","I — Historical record"),
+
+    element("p",file.history),
+
+    element("h2","II — Investigation"),
+
+    element("p",file.investigation),
+
+    element("h2","III — Evidence assessment")
+
+  );
+
+  const evidenceBox = element(
+    "div",undefined,"evidenceBox"
+  );
+
+  evidenceBox.append(
+
+    element("p",file.evidence)
+
+  );
+
+  box.append(
+
+    evidenceBox,
+
+    element("h2","IV — Research leads"),
+
+    element("p",file.research),
+
+    element("h2","Related investigations")
+
+  );
+
+  const related = element(
+    "div",undefined,"related"
+  );
+
+  relations(file.id).forEach(item=>{
+
+    const button = element(
+
+      "button",
+
+      "№ "+pad(item.file.id)+
+      " — "+item.file.title
+
+    );
+
+    const reason = element(
+
+      "div",
+
+      item.reason,
+
+      "muted"
+
+    );
+
+    reason.style.marginTop = "5px";
+
+    button.append(reason);
+
+    button.onclick = ()=>{
+
+      openFile(item.file.id);
+
+    };
+
+    related.append(button);
+
+  });
+
+  box.append(related);
+
+  const mapButton = element(
+    "button",
+    "⌬ EXPLORE CONNECTIONS"
+  );
+
+  mapButton.style.marginTop = "15px";
+
+  mapButton.onclick = ()=>{
+
+    closeFile();
+
+    $("networkSelect").value =
+      String(file.id);
+
+    showPage("network");
+
+  };
+
+  box.append(mapButton);
+
+  box.append(
+
+    element("h2","Research sources")
+
+  );
+
+  file.sources.forEach(([name,url])=>{
+
+    const link = element(
+
+      "a",
+
+      name,
+
+      "sourceLink"
+
+    );
+
+    link.href = url;
+
+    link.target = "_blank";
+
+    link.rel = "noopener noreferrer";
+
+    box.append(link);
+
+  });
+
+  box.append(
+
+    element(
+      "p",
+      "Some links lead to research collections "+
+      "or search results rather than individual "+
+      "primary documents. Verify claims against "+
+      "the original records."
+    )
+
+  );
+
+  box.append(
+
+    element("h2","Personal annotations")
+
+  );
+
+  const area = element("textarea");
+
+  area.placeholder =
+    "Write your observations about this file...";
+
+  area.value = annotations[file.id]||"";
+
+  const status = element(
+    "div",
+    "Stored on this device",
+    "mono muted"
+  );
+
+  status.style.fontSize = "11px";
+
+  status.style.marginTop = "9px";
+
+  area.oninput = ()=>{
+
+    annotations[file.id] = area.value;
+
+    const ok = write(
+      "occultum_annotations",
+      annotations
+    );
+
+    status.textContent = ok?
+      "✓ Annotation saved":
+      "Storage unavailable. Copy your notes.";
+
+  };
+
+  box.append(area,status);
+
+  updateBookmark();
+
+  $("reader").scrollTop = 0;
+
+}
+
+function closeFile(){
+
+  $("reader").hidden = true;
+
+  document.body.style.overflow = "";
+
+  window.scrollTo(0,previousScroll);
+
+  renderFiles();
+
+  renderSaved();
+
+  renderAnnotations();
+
+}
+
+function updateBookmark(){
+
+  if(!currentFile) return;
+
+  $("bookmark").textContent =
+    saved.includes(currentFile.id)?
+
+      "★ SAVED":
+
+      "◇ SAVE FILE";
+
+}
+
+$("closeReader").onclick = closeFile;
+
+$("bookmark").onclick = ()=>{
+
+  if(!currentFile) return;
+
+  const id = currentFile.id;
+
+  if(saved.includes(id)){
+
+    saved = saved.filter(n=>n!==id);
+
+  }else{
+
+    saved.push(id);
+
+  }
+
+  write("occultum_saved",saved);
+
+  updateBookmark();
+
+  updateStats();
+
+};
+
+document.addEventListener("keydown",event=>{
+
+  if(
+    event.key==="Escape"&&
+    !$("reader").hidden
+  ){
+
+    closeFile();
+
+  }
+
+});
+
+/* =====================================================
+   TIMELINE
+   ===================================================== */
+
+function renderTimeline(){
+
+  const box = $("timeline");
+
+  box.replaceChildren();
+
+  [...files]
+
+    .sort((a,b)=>a.year-b.year)
+
+    .forEach(file=>{
+
+      const event = element(
+        "article",undefined,"event"
+      );
+
+      event.append(
+
+        element(
+          "div",
+          yearText(file.year),
+          "eventYear"
+        ),
+
+        element("h3",file.title),
+
+        element("p",file.summary)
+
+      );
+
+      event.tabIndex = 0;
+
+      event.onclick = ()=>openFile(file.id);
+
+      event.onkeydown = e=>{
+
+        if(e.key==="Enter"){
+
+          openFile(file.id);
+
+        }
+
+      };
+
+      box.append(event);
+
+    });
+
+}
+
+/* =====================================================
+   BOOKMARKS AND NOTEBOOK
+   ===================================================== */
+
+function renderSaved(){
+
+  const box = $("savedFiles");
+
+  box.replaceChildren();
+
+  const items = saved.map(getFile)
+    .filter(Boolean);
+
+  if(!items.length){
+
+    box.append(
+
+      element(
+
+        "p",
+
+        "Open a dossier and select Save File "+
+        "to build your personal collection.",
+
+        "empty"
+
+      )
+
+    );
+
+  }
+
+  items.forEach(file=>{
+
+    box.append(fileCard(file));
+
+  });
+
+}
+
+$("notebook").value =
+  read("occultum_notebook","");
+
+$("notebook").oninput = ()=>{
+
+  const success = write(
+
+    "occultum_notebook",
+
+    $("notebook").value
+
+  );
+
+  $("noteStatus").textContent = success?
+
+    "✓ SAVED LOCALLY":
+
+    "STORAGE UNAVAILABLE";
+
+};
+
+function renderAnnotations(){
+
+  const box = $("annotations");
+
+  box.replaceChildren();
+
+  for(const [id,text] of
+    Object.entries(annotations)
+  ){
+
+    const file = getFile(id);
+
+    if(!file||!text.trim()) continue;
+
+    const button = element(
+
+      "button",
+
+      "№ "+pad(file.id)+
+      " — "+file.title
+
+    );
+
+    button.onclick = ()=>openFile(file.id);
+
+    box.append(button);
+
+  }
+
+  if(!box.children.length){
+
+    box.append(
+
+      element(
+        "p",
+        "No file annotations yet.",
+        "muted"
+      )
+
+    );
+
+  }
+
+}
+
+$("exportNotes").onclick = ()=>{
+
+  const data = {
+
+    archive:"OCCULTUM",
+
+    exported:new Date().toISOString(),
+
+    notebook:$("notebook").value,
+
+    annotations,
+
+    bookmarks:saved.map(id=>({
+
+      id,
+
+      title:getFile(id)?.title
+
+    }))
+
+  };
+
+  const blob = new Blob(
+
+    [JSON.stringify(data,null,2)],
+
+    {type:"application/json"}
+
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = element("a");
+
+  a.href = url;
+
+  a.download = "occultum-research.json";
+
+  document.body.append(a);
+
+  a.click();
+
+  a.remove();
+
+  setTimeout(()=>{
+
+    URL.revokeObjectURL(url);
+
+  },15000);
+
+};
+
+/* =====================================================
+   INTERACTIVE CONNECTION EXPLORER
+   ===================================================== */
+
+const network = $("network");
+
+const ng = network.getContext("2d");
+
+let mapZoom = 1;
+
+let mapX = 0;
+let mapY = 0;
+
+let mapNodes = [];
+
+let drag = null;
+
+files.forEach(file=>{
+
+  const option = element(
+
+    "option",
+
+    pad(file.id)+" — "+file.title
+
+  );
+
+  option.value = file.id;
+
+  $("networkSelect").append(option);
+
+});
+
+function renderNetwork(){
+
+  if($("networkPage").hidden) return;
+
+  const rect = network.getBoundingClientRect();
+
+  const w = rect.width;
+
+  const h = rect.height;
+
+  if(!w||!h) return;
+
+  const dpr = Math.min(
+    window.devicePixelRatio||1,
+    2
+  );
+
+  network.width = Math.round(w*dpr);
+
+  network.height = Math.round(h*dpr);
+
+  ng.setTransform(dpr,0,0,dpr,0,0);
+
+  ng.clearRect(0,0,w,h);
+
+  const center = getFile(
+    $("networkSelect").value
+  );
+
+  if(!center) return;
+
+  const links = relations(center.id);
+
+  const cx = w/2+mapX;
+  const cy = h/2+mapY;
+
+  const radiusX =
+    Math.max(90,w*.32)*mapZoom;
+
+  const radiusY =
+    Math.max(110,h*.34)*mapZoom;
+
+  mapNodes = [{
+
+    file:center,
+
+    x:cx,
+
+    y:cy,
+
+    r:29
+
+  }];
+
+  ng.strokeStyle = "#c8a86b18";
+
+  ng.lineWidth = 1;
+
+  for(let i=1;i<=3;i++){
+
+    ng.beginPath();
+
+    ng.ellipse(
+
+      cx,cy,
+
+      radiusX*i/3,
+
+      radiusY*i/3,
+
+      0,0,Math.PI*2
+
+    );
+
+    ng.stroke();
+
+  }
+
+  links.forEach((item,i)=>{
+
+    const angle =
+      i/links.length*Math.PI*2-
+      Math.PI/2;
+
+    const x = cx+Math.cos(angle)*radiusX;
+
+    const y = cy+Math.sin(angle)*radiusY;
+
+    ng.strokeStyle = "#c8a86b80";
+
+    ng.lineWidth = 1;
+
+    ng.beginPath();
+
+    ng.moveTo(cx,cy);
+
+    ng.lineTo(x,y);
+
+    ng.stroke();
+
+    mapNodes.push({
+
+      file:item.file,
+
+      x,y,
+
+      r:18
+
+    });
+
+  });
+
+  mapNodes.forEach((node,i)=>{
+
+    const primary = i===0;
+
+    const glow = ng.createRadialGradient(
+
+      node.x,node.y,2,
+
+      node.x,node.y,node.r*2.2
+
+    );
+
+    glow.addColorStop(0,"#c8a86b40");
+
+    glow.addColorStop(1,"#c8a86b00");
+
+    ng.fillStyle = glow;
+
+    ng.beginPath();
+
+    ng.arc(
+
+      node.x,node.y,node.r*2.2,
+
+      0,Math.PI*2
+
+    );
+
+    ng.fill();
+
+    ng.fillStyle = primary?
+
+      "#332617":"#15120e";
+
+    ng.strokeStyle = primary?
+
+      "#e8c98f":"#b49763";
+
+    ng.lineWidth = primary?1.8:1;
+
+    ng.beginPath();
+
+    ng.arc(
+
+      node.x,node.y,node.r,
+
+      0,Math.PI*2
+
+    );
+
+    ng.fill();
+
+    ng.stroke();
+
+    ng.fillStyle = "#e3c889";
+
+    ng.font = primary?
+
+      "13px monospace":"10px monospace";
+
+    ng.textAlign = "center";
+
+    ng.textBaseline = "middle";
+
+    ng.fillText(
+
+      pad(node.file.id),
+
+      node.x,node.y
+
+    );
+
+    const words = node.file.title.split(" ");
+
+    const lines = [];
+
+    let current = "";
+
+    words.forEach(word=>{
+
+      if(
+        current.length+word.length>17&&
+        current
+      ){
+
+        lines.push(current);
+
+        current = word;
+
+      }else{
+
+        current+=
+          (current?" ":"")+word;
+
+      }
+
+    });
+
+    if(current) lines.push(current);
+
+    ng.font = "11px Georgia";
+
+    ng.fillStyle = "#d9c6a0";
+
+    lines.forEach((line,j)=>{
+
+      ng.fillText(
+
+        line,
+
+        node.x,
+
+        node.y+node.r+15+j*13
+
+      );
+
+    });
+
+  });
+
+  const box = $("networkLinks");
+
+  box.replaceChildren();
+
+  links.forEach(item=>{
+
+    const button = element(
+
+      "button",
+
+      item.file.title
+
+    );
+
+    const detail = element(
+
+      "div",
+
+      item.reason,
+
+      "muted"
+
+    );
+
+    detail.style.marginTop = "6px";
+
+    button.append(detail);
+
+    button.onclick = ()=>{
+
+      openFile(item.file.id);
+
+    };
+
+    box.append(button);
+
+  });
+
+}
+
+function resetMap(){
+
+  mapZoom = 1;
+
+  mapX = 0;
+
+  mapY = 0;
+
+  renderNetwork();
+
+}
+
+$("networkSelect").onchange = resetMap;
+
+$("resetMap").onclick = resetMap;
+
+$("zoomIn").onclick = ()=>{
+
+  mapZoom = Math.min(3,mapZoom*1.25);
+
+  renderNetwork();
+
+};
+
+$("zoomOut").onclick = ()=>{
+
+  mapZoom = Math.max(.45,mapZoom/1.25);
+
+  renderNetwork();
+
+};
+
+network.addEventListener("pointerdown",event=>{
+
+  drag = {
+
+    id:event.pointerId,
+
+    x:event.clientX,
+
+    y:event.clientY,
+
+    startX:mapX,
+
+    startY:mapY
+
+  };
+
+  network.setPointerCapture(event.pointerId);
+
+});
+
+network.addEventListener("pointermove",event=>{
+
+  if(!drag||drag.id!==event.pointerId){
+
+    return;
+
+  }
+
+  mapX = drag.startX+
+    event.clientX-drag.x;
+
+  mapY = drag.startY+
+    event.clientY-drag.y;
+
+  renderNetwork();
+
+});
+
+network.addEventListener("pointerup",event=>{
+
+  if(!drag) return;
+
+  const distance = Math.hypot(
+
+    event.clientX-drag.x,
+
+    event.clientY-drag.y
+
+  );
+
+  if(distance<7){
+
+    const rect =
+      network.getBoundingClientRect();
+
+    const x = event.clientX-rect.left;
+
+    const y = event.clientY-rect.top;
+
+    const node = mapNodes.find(n=>
+
+      Math.hypot(n.x-x,n.y-y)<n.r+12
+
+    );
+
+    if(node) openFile(node.file.id);
+
+  }
+
+  drag = null;
+
+});
+
+network.addEventListener("pointercancel",()=>{
+
+  drag = null;
+
+});
+
+window.addEventListener(
+  "resize",
+  renderNetwork
+);
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+function showPage(page){
+
+  for(const name of [
+
+    "archive",
+
+    "network",
+
+    "timeline",
+
+    "saved",
+
+    "notes"
+
+  ]){
+
+    $(name+"Page").hidden = name!==page;
+
+  }
+
+  document.querySelectorAll(
+    "nav button"
+  ).forEach(button=>{
+
+    button.classList.toggle(
+
+      "active",
+
+      button.dataset.page===page
+
+    );
+
+  });
+
+  window.scrollTo(0,0);
+
+  if(page==="network"){
+
+    requestAnimationFrame(resetMap);
+
+  }
+
+  if(page==="saved"){
+
+    renderSaved();
+
+  }
+
+  if(page==="notes"){
+
+    renderAnnotations();
+
+  }
+
+}
+
+document.querySelectorAll(
+  "nav button"
+).forEach(button=>{
+
+  button.onclick = ()=>{
+
+    showPage(button.dataset.page);
+
+  };
+
+});
+
+/* =====================================================
+   ORIGINAL ANIMATED ARCHIVE EMBLEM
+   ===================================================== */
+
+const seal = $("seal");
+
+const sg = seal.getContext("2d");
+
+const reducedMotion = matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const TAU = Math.PI*2;
+
+function circle(radius,color,width=1){
+
+  sg.strokeStyle = color;
+
+  sg.lineWidth = width;
+
+  sg.beginPath();
+
+  sg.arc(
+    0,0,radius,
+    0,TAU
+  );
+
+  sg.stroke();
+
+}
+
+function polygon(sides,radius,angle,color){
+
+  sg.strokeStyle = color;
+
+  sg.lineWidth = 1.5;
+
+  sg.beginPath();
+
+  for(let i=0;i<sides;i++){
+
+    const a = angle+i/sides*TAU;
+
+    const x = Math.cos(a)*radius;
+
+    const y = Math.sin(a)*radius;
+
+    if(i===0){
+
+      sg.moveTo(x,y);
+
+    }else{
+
+      sg.lineTo(x,y);
+
+    }
+
+  }
+
+  sg.closePath();
+
+  sg.stroke();
+
+}
+
+function drawSeal(time){
+
+  const t = reducedMotion?0:time*.0001;
+
+  sg.clearRect(0,0,500,500);
+
+  sg.save();
+
+  sg.translate(250,250);
+
+  const glow = sg.createRadialGradient(
+
+    0,0,20,
+
+    0,0,240
+
+  );
+
+  glow.addColorStop(
+    0,"rgba(200,168,107,.16)"
+  );
+
+  glow.addColorStop(
+    .62,"rgba(200,168,107,.05)"
+  );
+
+  glow.addColorStop(
+    1,"rgba(200,168,107,0)"
+  );
+
+  sg.fillStyle = glow;
+
+  sg.fillRect(-250,-250,500,500);
+
+  circle(223,"#c8a86b66",1.2);
+
+  circle(213,"#c8a86b99",1.2);
+
+  circle(190,"#c8a86b44");
+
+  circle(154,"#c8a86b66");
+
+  sg.save();
+
+  sg.rotate(t*.45);
+
+  for(let i=0;i<120;i++){
+
+    const angle = i/120*TAU;
+
+    const length =
+      i%10===0?14:i%5===0?9:4;
+
+    sg.strokeStyle =
+      i%10===0?"#e6c387":"#a88b5355";
+
+    sg.lineWidth = 1.5;
+
+    sg.beginPath();
+
+    sg.moveTo(
+
+      Math.cos(angle)*195,
+
+      Math.sin(angle)*195
+
+    );
+
+    sg.lineTo(
+
+      Math.cos(angle)*(195+length),
+
+      Math.sin(angle)*(195+length)
+
+    );
+
+    sg.stroke();
+
+  }
+
+  sg.restore();
+
+  polygon(
+    3,176,-Math.PI/2,"#d4b174"
+  );
+
+  polygon(
+    3,157,-Math.PI/2,"#c8a86b55"
+  );
+
+  polygon(
+    6,137,t*.2,"#c8a86b42"
+  );
+
+  polygon(
+    6,137,-t*.2,"#c8a86b42"
+  );
+
+  circle(100,"#c8a86b88",1.4);
+
+  sg.save();
+
+  sg.translate(0,12);
+
+  sg.strokeStyle = "#e2c487";
+
+  sg.lineWidth = 3;
+
+  sg.beginPath();
+
+  sg.moveTo(-94,0);
+
+  sg.quadraticCurveTo(
+    0,-82,94,0
+  );
+
+  sg.quadraticCurveTo(
+    0,82,-94,0
+  );
+
+  sg.closePath();
+
+  sg.stroke();
+
+  circle(35,"#c8a86b",2);
+
+  circle(27,"#c8a86b88",1);
+
+  for(let i=0;i<40;i++){
+
+    const angle = i/40*TAU+t*.3;
+
+    sg.strokeStyle = "#c8a86b66";
+
+    sg.lineWidth = 1;
+
+    sg.beginPath();
+
+    sg.moveTo(
+
+      Math.cos(angle)*17,
+
+      Math.sin(angle)*17
+
+    );
+
+    sg.lineTo(
+
+      Math.cos(angle)*32,
+
+      Math.sin(angle)*32
+
+    );
+
+    sg.stroke();
+
+  }
+
+  sg.fillStyle = "#c8a86b";
+
+  sg.beginPath();
+
+  sg.arc(0,0,13,0,TAU);
+
+  sg.fill();
+
+  sg.fillStyle = "#fff0c4";
+
+  sg.beginPath();
+
+  sg.arc(-4,-4,3,0,TAU);
+
+  sg.fill();
+
+  sg.restore();
+
+  for(let i=0;i<12;i++){
+
+    const angle = i/12*TAU-t*.25;
+
+    sg.fillStyle = "#d8b97b";
+
+    sg.beginPath();
+
+    sg.arc(
+
+      Math.cos(angle)*223,
+
+      Math.sin(angle)*223,
+
+      2.5,0,TAU
+
+    );
+
+    sg.fill();
+
+  }
+
+  sg.restore();
+
+}
+
+let lastSeal = 0;
+
+function animate(time){
+
+  if(
+
+    !$("archivePage").hidden&&
+
+    $("reader").hidden&&
+
+    !document.hidden&&
+
+    window.scrollY<550&&
+
+    time-lastSeal>50
+
+  ){
+
+    drawSeal(time);
+
+    lastSeal = time;
+
+  }
+
+  if(!reducedMotion){
+
+    requestAnimationFrame(animate);
+
+  }
+
+}
+
+/* =====================================================
+   INITIALIZATION
+   ===================================================== */
+
+updateStats();
+
+renderCategories();
+
+renderFilters();
+
+renderFiles();
+
+renderTimeline();
+
+renderSaved();
+
+renderAnnotations();
+
+drawSeal(0);
+
+if(!reducedMotion){
+
+  requestAnimationFrame(animate);
+
+}
+
+</script>
+
+</body>
+</html>
